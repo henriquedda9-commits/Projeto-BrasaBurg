@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contato | Brasa Burger</title>
+<link rel="icon" type="image/x-icon" href="icones/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/favicon-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="index.html">Brasa Burger</a>
+  <nav>
+    <a href="index.html#cardapio">Cardápio</a>
+    <a href="index.html#unidades">Unidades</a>
+    <a href="sobre.html">Sobre nós</a>
+    <a href="contato.html" aria-current="page">Contato</a>
+  </nav>
+  <a class="btn btn-pedido" href="index.html#cardapio">Fazer pedido</a>
+</header>
+
+<main class="pagina">
+  <h1>Contato</h1>
+  <p>Fale com a gente para tirar dúvidas, fazer uma reserva ou pedir para eventos.</p>
+  <div class="contatos">
+    <div class="contato-item"><span>Telefone e WhatsApp</span><a id="zap" href="#">(51) 99999-9999</a></div>
+    <div class="contato-item"><span>E-mail</span><a href="mailto:contato@brasaburger.com.br">contato@brasaburger.com.br</a></div>
+    <div class="contato-item"><span>Horário de atendimento</span><strong>Ter a dom, das 18h às 23h30</strong></div>
+    <div class="contato-item"><span>Unidades</span><strong>Centro e Zona Sul, Porto Alegre</strong><p style="margin:8px 0 0"><a href="index.html#unidades" style="font-size:1rem">Ver endereços e mapas</a></p></div>
+  </div>
+</main>
+<script src="cardapio.js"></script>
+<script>document.getElementById("zap").href = "https://wa.me/" + WHATSAPP;</script>
+
+<footer class="rodape">
+  <p>Brasa Burger. Peça pelo WhatsApp: (51) 99999-9999</p>
+  <p><a href="sobre.html">Sobre nós</a> | <a href="contato.html">Contato</a> | <a href="#">Instagram</a></p>
+</footer>
+</body>
+</html>

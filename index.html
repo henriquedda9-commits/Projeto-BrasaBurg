@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasa Burger | Hamburgueria</title>
+<link rel="icon" type="image/x-icon" href="icones/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="icones/favicon-192.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#inicio">Brasa Burger</a>
+  <nav>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#unidades">Unidades</a>
+    <a href="sobre.html">Sobre nós</a>
+    <a href="contato.html">Contato</a>
+  </nav>
+  <button class="btn btn-pedido" id="abrir-carrinho">Meu pedido (<span id="contador">0</span>)</button>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <h1>Hambúrguer de verdade, feito na hora.</h1>
+    <p>Delivery, retirada e salão. Escolha seu lanche e envie o pedido pelo WhatsApp.</p>
+    <div class="hero-acoes">
+      <a class="btn" href="#cardapio">Ver cardápio e pedir</a>
+      <a class="btn btn-borda" href="#unidades">Encontre sua unidade</a>
+    </div>
+  </section>
+
+  <section class="secao" id="cardapio">
+    <h2>Escolha, peça e receba</h2>
+    <p class="sub">Toque em uma categoria e monte seu pedido.</p>
+    <div class="categorias" id="categorias"></div>
+    <div class="grade" id="grade"></div>
+  </section>
+
+  <section class="secao secao-clara" id="unidades">
+    <h2>Nossas unidades</h2>
+    <p class="sub">Veja no mapa e escolha a mais perto de você.</p>
+    <div class="unidades">
+      <article class="unidade">
+        <h3>Unidade Centro</h3>
+        <p>Rua dos Andradas, 1000, Centro Histórico, Porto Alegre</p>
+        <p>Ter a dom, das 18h às 23h30</p>
+        <iframe class="mapa" title="Mapa da Unidade Centro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Rua+dos+Andradas+1000+Porto+Alegre&amp;output=embed"></iframe>
+        <a class="link-mapa" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Rua+dos+Andradas+1000+Porto+Alegre">Abrir no Google Maps</a>
+      </article>
+      <article class="unidade">
+        <h3>Unidade Zona Sul</h3>
+        <p>Av. Wenceslau Escobar, 1823, Cristal, Porto Alegre</p>
+        <p>Ter a dom, das 18h às 23h30</p>
+        <iframe class="mapa" title="Mapa da Unidade Zona Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av+Wenceslau+Escobar+1823+Porto+Alegre&amp;output=embed"></iframe>
+        <a class="link-mapa" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&amp;query=Av+Wenceslau+Escobar+1823+Porto+Alegre">Abrir no Google Maps</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao" id="pagamento">
+    <h2>Formas de pagamento</h2>
+    <p class="sub">O pagamento é feito na entrega ou na retirada.</p>
+    <ul class="pagamentos">
+      <li>Pix</li>
+      <li>Cartão de crédito</li>
+      <li>Cartão de débito</li>
+      <li>Dinheiro</li>
+      <li>Vale-refeição</li>
+    </ul>
+    <p class="nota">Pagando em dinheiro, avise no pedido se precisa de troco.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Brasa Burger. Peça pelo WhatsApp: (51) 99999-9999</p>
+  <p><a href="sobre.html">Sobre nós</a> | <a href="contato.html">Contato</a> | <a href="#">Instagram</a></p>
+</footer>
+
+<div class="fundo" id="fundo"></div>
+<aside class="carrinho" id="carrinho" aria-label="Meu pedido">
+  <div class="carrinho-topo">
+    <h2>Meu pedido</h2>
+    <button class="fechar" id="fechar-carrinho" aria-label="Fechar">Fechar</button>
+  </div>
+  <div class="carrinho-itens" id="itens"></div>
+  <div class="carrinho-base">
+    <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
+    <button class="btn" id="enviar">Enviar pedido pelo WhatsApp</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="cardapio.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
