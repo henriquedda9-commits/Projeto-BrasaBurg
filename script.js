@@ -1,3 +1,4 @@
+document.documentElement.classList.add("js");
 const moeda = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,16 +37,19 @@ function desenharCategorias() {
   ).join("");
 }
 
-function desenharCardapio() {
-  const lista = categoriaAtual === "todos" ? CARDAPIO : CARDAPIO.filter(i => i.categoria === categoriaAtual);
-  $("grade").innerHTML = lista.map((i, n) => `
+const tagClasse = t => "tag-" + t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+function htmlCard(i, n) {
+  const tag = ETIQUETAS[i.id];
+  return `
     <article class="card" style="--i:${n}">
-      <div class="midia">
+      <div class="midia" data-det="${i.id}">
         <span class="emoji">${i.emoji}</span>
         ${i.imagem ? `<img src="${i.imagem}" alt="${i.nome}" loading="lazy" onload="this.previousElementSibling.remove()" onerror="this.remove()">` : ""}
+        ${tag ? `<span class="tag ${tagClasse(tag)}">${tag}</span>` : ""}
       </div>
       <div class="corpo">
-        <h3>${i.nome}</h3>
+        <h3><button class="titulo-btn" data-det="${i.id}">${i.nome}</button></h3>
         <p class="ingr">${i.ingredientes.join(", ")}</p>
         <div class="rodape-card">
           <strong class="preco">${moeda(i.preco)}</strong>
@@ -55,7 +59,16 @@ function desenharCardapio() {
           </div>
         </div>
       </div>
-    </article>`).join("");
+    </article>`;
+}
+
+function desenharCardapio() {
+  const lista = categoriaAtual === "todos" ? CARDAPIO : CARDAPIO.filter(i => i.categoria === categoriaAtual);
+  $("grade").innerHTML = lista.map(htmlCard).join("");
+}
+
+function desenharDestaques() {
+  $("destaques-grade").innerHTML = DESTAQUES.map(itemPorId).filter(Boolean).map(htmlCard).join("");
 }
 
 /* ---------- carrinho ---------- */
@@ -203,9 +216,83 @@ function confirmarPersonalizacao() {
   fecharPersonalizar();
 }
 
+
+/* ---------- detalhe do lanche ---------- */
+let detalheId = null;
+
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="pz-fundo" id="dt-fundo"></div>
+  <section class="dt" id="dt" role="dialog" aria-modal="true" aria-labelledby="dt-titulo">
+    <button class="dt-fechar" data-dt-fechar aria-label="Fechar">&#10005;</button>
+    <div class="dt-foto" id="dt-foto"></div>
+    <div class="dt-corpo">
+      <span class="tag" id="dt-tag" hidden></span>
+      <h2 id="dt-titulo"></h2>
+      <p class="dt-rotulo" id="dt-rotulo"></p>
+      <ul class="dt-ingr" id="dt-ingr"></ul>
+      <div class="dt-base"><strong class="preco" id="dt-preco"></strong><div class="acoes-card" id="dt-acoes"></div></div>
+    </div>
+  </section>`);
+
+function abrirDetalhe(id) {
+  const i = itemPorId(id);
+  if (!i) return;
+  detalheId = i.id;
+  $("dt-foto").innerHTML = i.imagem ? `<img src="${i.imagem}" alt="${i.nome}" onerror="this.remove()">` : "";
+  $("dt-foto").dataset.emoji = i.emoji;
+  const tag = ETIQUETAS[i.id];
+  $("dt-tag").hidden = !tag;
+  $("dt-tag").textContent = tag || "";
+  $("dt-tag").className = "tag" + (tag ? " " + tagClasse(tag) : "");
+  $("dt-titulo").textContent = i.nome;
+  $("dt-rotulo").textContent = i.categoria === "combos" ? "O combo inclui" : i.categoria === "bebidas" ? "Detalhes" : "Ingredientes";
+  $("dt-ingr").innerHTML = i.ingredientes.map(x => `<li>${x}</li>`).join("");
+  $("dt-preco").textContent = moeda(i.preco);
+  $("dt-acoes").innerHTML =
+    (PERSONALIZAVEIS.includes(i.categoria) ? `<button class="btn btn-borda" data-dt-pz>Personalizar</button>` : "") +
+    `<button class="btn" data-dt-add>Adicionar ao pedido</button>`;
+  $("dt-fundo").classList.add("aberto");
+  $("dt").classList.add("aberto");
+}
+
+function fecharDetalhe() {
+  detalheId = null;
+  $("dt-fundo").classList.remove("aberto");
+  $("dt").classList.remove("aberto");
+}
+
+/* ---------- efeito ao rolar a página ---------- */
+const observador = "IntersectionObserver" in window
+  ? new IntersectionObserver(lista => lista.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("visivel"); observador.unobserve(e.target); }
+    }), { threshold: .15 })
+  : null;
+
+function revelar() {
+  document.querySelectorAll(".secao h2, .secao .sub, .unidade, .pagamentos li, .secao .nota").forEach(el => {
+    if (el.classList.contains("revelar")) return;
+    el.style.setProperty("--r", Math.min([...el.parentNode.children].indexOf(el), 5));
+    el.classList.add("revelar");
+    if (observador) observador.observe(el); else el.classList.add("visivel");
+  });
+}
+
 /* ---------- eventos ---------- */
 document.addEventListener("click", e => {
   const t = e.target.closest("button") || e.target;
+  const det = e.target.closest("[data-det]");
+  if (det) abrirDetalhe(det.dataset.det);
+  if (detalheId !== null) {
+    if (t.dataset.dtAdd !== undefined) {
+      adicionarLinha({ id: detalheId, qtd: 1, sem: [], extra: {}, obs: "" });
+      aviso(`${itemPorId(detalheId).nome} adicionado ao pedido`);
+      pulsar();
+      fecharDetalhe();
+      return;
+    }
+    if (t.dataset.dtPz !== undefined) { const id = detalheId; fecharDetalhe(); abrirPersonalizar(id); return; }
+    if (t.dataset.dtFechar !== undefined || t.id === "dt-fundo") fecharDetalhe();
+  }
   if (t.dataset.cat) { categoriaAtual = t.dataset.cat; desenharCategorias(); desenharCardapio(); }
   if (t.dataset.add) {
     adicionarLinha({ id: Number(t.dataset.add), qtd: 1, sem: [], extra: {}, obs: "" });
@@ -246,6 +333,6 @@ $("abrir-carrinho").onclick = () => abrir(true);
 $("fechar-carrinho").onclick = () => abrir(false);
 $("fundo").onclick = () => abrir(false);
 $("enviar").onclick = enviarPedido;
-document.addEventListener("keydown", e => { if (e.key === "Escape") { abrir(false); fecharPersonalizar(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { abrir(false); fecharPersonalizar(); fecharDetalhe(); } });
 
-desenharCategorias(); desenharCardapio(); desenharCarrinho();
+desenharCategorias(); desenharCardapio(); desenharDestaques(); desenharCarrinho(); revelar();

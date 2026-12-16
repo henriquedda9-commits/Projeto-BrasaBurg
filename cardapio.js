@@ -57,3 +57,9 @@ function precoExtra(ingrediente) {
   if (/bacon|cheddar|queijo/.test(n)) return 4.00;
   return 3.00;
 }
+
+// Etiquetas que aparecem sobre a foto do lanche (id do item: texto).
+// Para tirar uma etiqueta, apague a linha. Troque "Destaque" por "Mais pedido" só quando for verdade.
+const ETIQUETAS = { 4: "Destaque", 5: "Destaque", 7: "Destaque", 8: "Vegetariano", 9: "Combo", 10: "Combo", 11: "Combo" };
+// Lanches da seção "Destaques da casa" (ids, na ordem em que aparecem):
+const DESTAQUES = [7, 5, 4];

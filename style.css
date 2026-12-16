@@ -207,3 +207,48 @@ a { color: inherit; }
 .link-pz { display: block; margin-top: 6px; background: none; border: 0; padding: 0; color: var(--mostarda);
   font: 700 .88rem var(--fonte-texto); text-decoration: underline; cursor: pointer; }
 .link-pz:hover { color: var(--papel); }
+
+/* ===== Logo no topo ===== */
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { width: 42px; height: 42px; border-radius: 10px; display: block; }
+
+/* ===== Etiquetas nos cards ===== */
+.midia[data-det] { cursor: pointer; }
+.tag { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 4px 11px; border-radius: 999px;
+  font: 700 .72rem var(--fonte-texto); letter-spacing: .05em; text-transform: uppercase;
+  background: rgba(22,20,18,.88); color: var(--papel); border: 1px solid #5a514a; }
+.tag-destaque { background: var(--mostarda); border-color: var(--mostarda); color: var(--carvao); }
+.tag-vegetariano { background: var(--verde); border-color: var(--verde); color: #fff; }
+.tag-combo { background: var(--brasa); border-color: var(--brasa); color: #fff; }
+.titulo-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.titulo-btn:hover { color: var(--mostarda); }
+
+/* ===== Detalhe do lanche ===== */
+.dt { position: fixed; z-index: 61; left: 50%; top: 50%; width: min(520px, 94vw); max-height: 92vh; overflow-y: auto;
+  background: var(--grafite); border: 1px solid #3b342f; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6);
+  opacity: 0; pointer-events: none; transform: translate(-50%, -46%) scale(.97); transition: opacity .25s, transform .25s; }
+.dt.aberto { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.dt-foto { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(135deg, #3a2a1f, #5a1f19); }
+.dt-foto::before { content: attr(data-emoji); font-size: 5rem; }
+.dt-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.dt-fechar { position: absolute; top: 10px; right: 10px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 0;
+  background: rgba(22,20,18,.88); color: var(--papel); font-size: 1rem; cursor: pointer; }
+.dt-fechar:hover { background: var(--brasa); }
+.dt-corpo { padding: 20px 22px 22px; }
+.dt-corpo .tag { position: static; display: inline-block; margin-bottom: 8px; }
+.dt-corpo h2 { font-family: var(--fonte-titulo); font-size: 1.9rem; line-height: 1.1; }
+.dt-rotulo { color: var(--mostarda); font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .07em; margin: 16px 0 8px; }
+.dt-ingr { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dt-ingr li { background: var(--carvao); border: 1px solid #3b342f; border-radius: 999px; padding: 5px 13px; font-size: .92rem; }
+.dt-base { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid #3b342f; }
+.dt-base .preco { font-size: 1.6rem; }
+@media (max-width: 520px) { .dt-base .acoes-card { width: 100%; } .dt-base .btn { flex: 1; } }
+
+/* ===== Efeito ao rolar ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--r, 0) * 80ms); }
+  .js .revelar.visivel { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dt { transition: none; } }
