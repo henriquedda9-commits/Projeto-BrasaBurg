@@ -47,3 +47,12 @@ Tablets.
 Novas funcionalidades e melhorias serão implementadas ao longo do desenvolvimento.
 
 BrasaBurg 🍔 — Seu desejo, nosso sabor!
+
+## Conectar ao Firebase
+
+1. No Console do Firebase, registre um app Web no projeto e copie o objeto de configuração.
+2. Cole os valores em `firebase.js`, substituindo os textos `COLE_AQUI_...`.
+3. Crie o banco Cloud Firestore no mesmo projeto. Ao enviar um pedido, o site grava um documento na coleção `pedidos` e também abre o WhatsApp.
+4. Sirva o site por um servidor local (por exemplo, Live Server no VS Code) ou publique-o no Firebase Hosting; não abra o HTML diretamente como arquivo.
+
+As regras padrão do Firestore bloqueiam gravações até que você configure as regras de segurança. Não publique o banco em modo de teste ou com leitura e gravação liberadas para todos. Como o pedido é gravado pelo navegador, valide os dados e os preços em um servidor antes de usar esses valores para cobrança ou preparo.
