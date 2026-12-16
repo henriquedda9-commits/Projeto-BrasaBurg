@@ -139,6 +139,28 @@ function enviarPedido() {
   });
   const texto = `Olá! Quero fazer um pedido:\n${linhas.join("\n")}\nTotal: ${moeda(total)}`;
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
+
+  const pedido = {
+    status: "novo",
+    itens: carrinho.map(l => ({
+      produtoId: l.id,
+      nome: itemPorId(l.id).nome,
+      quantidade: l.qtd,
+      precoUnitario: precoUnit(l),
+      subtotal: precoUnit(l) * l.qtd,
+      sem: [...l.sem],
+      extras: { ...l.extra },
+      observacao: l.obs.trim()
+    })),
+    total
+  };
+
+  import("./firebase.js")
+    .then(({ registrarPedido }) => registrarPedido(pedido))
+    .catch(erro => {
+      console.error("Não foi possível salvar o pedido no Firestore:", erro);
+      aviso("Pedido enviado pelo WhatsApp, mas não foi possível salvar no banco. Confira a configuração do Firebase.");
+    });
 }
 
 /* ---------- aba Personalizar ---------- */
