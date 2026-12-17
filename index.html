@@ -1,106 +1,704 @@
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brasa Burger | Hamburgueria</title>
-<link rel="icon" type="image/x-icon" href="icones/favicon.ico">
-<link rel="icon" type="image/png" sizes="192x192" href="icones/favicon-192.png">
-<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12110f">
+  <meta name="description" content="Brasa Burguer em Porto Alegre. Hambúrguer artesanal, bacon crocante, cheddar e batatas fritas.">
+  <title>Brasa Burguer | Hamburgueria em Porto Alegre</title>
+
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" href="./images/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="./images/logo.svg">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
+
 <body>
-<header class="topo">
-  <a class="logo" href="#inicio">Brasa Burger</a>
-  <nav>
-    <a href="#cardapio">Cardápio</a>
-    <a href="#unidades">Unidades</a>
-    <a href="sobre.html">Sobre nós</a>
-    <a href="contato.html">Contato</a>
-  </nav>
-  <button class="btn btn-pedido" id="abrir-carrinho">Meu pedido (<span id="contador">0</span>)</button>
+
+<header class="header">
+  <div class="wrap nav-wrap">
+
+    <a class="brand" href="#topo">
+      <img src="./images/logo.svg" alt="Brasa Burguer">
+      <span>BRASA<span class="brand-sub">BURGUER</span></span>
+    </a>
+
+    <nav aria-label="Navegação principal">
+      <a href="#topo">Início</a>
+      <a href="#anatomia">O burger</a>
+      <a href="#combos">Cardápio</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+
+    <a class="btn nav-order" href="#carrinho" id="header-cart">
+      Carrinho <span class="cart-count" id="nav-count">0</span>
+    </a>
+
+  </div>
 </header>
 
-<main>
-  <section class="hero" id="inicio">
-    <h1>Hambúrguer de verdade, feito na hora.</h1>
-    <p>Delivery, retirada e salão. Escolha seu lanche e envie o pedido pelo WhatsApp.</p>
-    <div class="hero-acoes">
-      <a class="btn" href="#cardapio">Ver cardápio e pedir</a>
-      <a class="btn btn-borda" href="#unidades">Encontre sua unidade</a>
+<main id="topo">
+
+  <!-- TELA INICIAL -->
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+
+      <div class="hero-copy">
+        <div class="eyebrow">
+          HAMBÚRGUER ARTESANAL • PORTO ALEGRE
+        </div>
+
+        <h1>SABOR DE<br>VERDADE.<br><em>NA BRASA.</em></h1>
+
+        <p>
+          Blend suculento, cheddar derretido, bacon crocante
+          e pão tostado. O seu próximo burger favorito está aqui.
+        </p>
+
+        <div class="actions">
+          <a class="btn" href="#combos">Ver cardápio ↗</a>
+          <a class="btn ghost" href="#anatomia">
+            Conheça o burger
+          </a>
+        </div>
+
+        <div class="hero-details">
+          <span>✓ Blend artesanal</span>
+          <span>✓ Preparado na hora</span>
+        </div>
+      </div>
+
+      <div class="hero-visual burger-stage">
+
+        <div class="sparks" aria-hidden="true"></div>
+
+        <div class="hero-float">
+          <div class="hero-photo b3d-inner">
+            <img src="./images/burger.webp"
+                 alt="Hambúrguer artesanal duplo com cheddar e bacon">
+          </div>
+        </div>
+
+        <div class="photo-tag">
+          <span>Feito para</span>
+          <strong>MATAR A FOME.</strong>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <section class="secao" id="cardapio">
-    <h2>Escolha, peça e receba</h2>
-    <p class="sub">Toque em uma categoria e monte seu pedido.</p>
-    <div class="categorias" id="categorias"></div>
-    <div class="grade" id="grade"></div>
-  </section>
+  <div class="band">
+    <div class="wrap band-inner">
+      <span>BLEND ARTESANAL</span>
+      <b>✦</b>
+      <span>CHEDDAR DERRETIDO</span>
+      <b>✦</b>
+      <span>BACON CROCANTE</span>
+      <b>✦</b>
+      <span>BATATAS DOURADAS</span>
+    </div>
+  </div>
 
-  <section class="secao secao-clara" id="unidades">
-    <h2>Nossas unidades</h2>
-    <p class="sub">Veja no mapa e escolha a mais perto de você.</p>
-    <div class="unidades">
-      <article class="unidade">
-        <h3>Unidade Centro</h3>
-        <p>Rua dos Andradas, 1000, Centro Histórico, Porto Alegre</p>
-        <p>Ter a dom, das 18h às 23h30</p>
-        <iframe class="mapa" title="Mapa da Unidade Centro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Rua+dos+Andradas+1000+Porto+Alegre&amp;output=embed"></iframe>
-        <a class="link-mapa" target="_blank" rel="noopener"
-          href="https://www.google.com/maps/search/?api=1&amp;query=Rua+dos+Andradas+1000+Porto+Alegre">Abrir no Google Maps</a>
-      </article>
-      <article class="unidade">
-        <h3>Unidade Zona Sul</h3>
-        <p>Av. Wenceslau Escobar, 1823, Cristal, Porto Alegre</p>
-        <p>Ter a dom, das 18h às 23h30</p>
-        <iframe class="mapa" title="Mapa da Unidade Zona Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Av+Wenceslau+Escobar+1823+Porto+Alegre&amp;output=embed"></iframe>
-        <a class="link-mapa" target="_blank" rel="noopener"
-          href="https://www.google.com/maps/search/?api=1&amp;query=Av+Wenceslau+Escobar+1823+Porto+Alegre">Abrir no Google Maps</a>
-      </article>
+  <!-- INGREDIENTES DO BURGER -->
+
+  <section id="anatomia" class="anatomy section">
+    <div class="wrap anatomy-grid">
+
+      <div class="anatomy-image">
+        <img src="./images/camadas.webp"
+             alt="Hambúrguer com ingredientes separados em camadas"
+             loading="lazy">
+      </div>
+
+      <div>
+        <p class="eyebrow">POR DENTRO DO BRASA</p>
+
+        <h2>Cada camada.<br><em>Mais sabor.</em></h2>
+
+        <p class="section-description">
+          Ingredientes que se encontram para criar aquela
+          mordida inesquecível.
+        </p>
+
+        <ul class="ingredients">
+          <li>
+            <span>01</span>
+            <div>
+              <strong>Pão brioche tostado</strong>
+              <small>Dourado e macio.</small>
+            </div>
+          </li>
+
+          <li>
+            <span>02</span>
+            <div>
+              <strong>Cheddar e bacon</strong>
+              <small>Cremosidade e crocância.</small>
+            </div>
+          </li>
+
+          <li>
+            <span>03</span>
+            <div>
+              <strong>Blend bovino duplo</strong>
+              <small>Carne suculenta.</small>
+            </div>
+          </li>
+
+          <li>
+            <span>04</span>
+            <div>
+              <strong>Alface, tomate e cebola</strong>
+              <small>Frescor em cada mordida.</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
-  <section class="secao" id="pagamento">
-    <h2>Formas de pagamento</h2>
-    <p class="sub">O pagamento é feito na entrega ou na retirada.</p>
-    <ul class="pagamentos">
-      <li>Pix</li>
-      <li>Cartão de crédito</li>
-      <li>Cartão de débito</li>
-      <li>Dinheiro</li>
-      <li>Vale-refeição</li>
-    </ul>
-    <p class="nota">Pagando em dinheiro, avise no pedido se precisa de troco.</p>
+  <!-- CARDÁPIO -->
+
+  <section id="combos" class="section combos">
+    <div class="wrap">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">NOSSO CARDÁPIO</p>
+          <h2>Escolha seu <em>Brasa.</em></h2>
+        </div>
+
+        <label class="search-box">
+
+          <span class="sr-only">Buscar no cardápio</span>
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+
+          <input id="search"
+                 type="search"
+                 placeholder="Buscar no cardápio..."
+                 autocomplete="off">
+
+        </label>
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="shop-layout">
+        <p class="results-count" id="results-count"></p>
+
+        <div id="menu" class="menu"></div>
+
+        <p id="empty" class="empty" hidden>
+          Nenhum produto encontrado.
+        </p>
+      </div>
+
+    </div>
   </section>
+
+  <!-- LOCALIZAÇÃO -->
+
+  <section class="section locations" id="localizacao">
+    <div class="wrap">
+
+      <p class="eyebrow">ENCONTRE A BRASA</p>
+      <h2>Nossas <em>unidades.</em></h2>
+
+      <div class="location-grid" id="locations"></div>
+
+    </div>
+  </section>
+
+  <!-- COMO PEDIR -->
+
+  <section id="como-pedir" class="section steps">
+    <div class="wrap">
+
+      <p class="eyebrow">COMO PEDIR</p>
+      <h2>Do WhatsApp <em>à sua mesa.</em></h2>
+
+      <ol>
+        <li>
+          <span>01</span>
+          <h3>Escolha seu pedido</h3>
+          <p>Escolha seus burgers, porções, bebidas e adicionais.</p>
+        </li>
+
+        <li>
+          <span>02</span>
+          <h3>Finalize a compra</h3>
+          <p>Revise os itens e escolha a forma de pagamento.</p>
+        </li>
+
+        <li>
+          <span>03</span>
+          <h3>Receba seu burger</h3>
+          <p>Combine a entrega diretamente com a hamburgueria.</p>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+  <section class="final" id="pedir">
+    <div class="wrap final-inner">
+
+      <div>
+        <p class="eyebrow">DEU FOME?</p>
+        <h2>Hoje é dia de <em>Brasa.</em></h2>
+      </div>
+
+      <a class="btn" href="#combos">Ver cardápio ↗</a>
+
+    </div>
+  </section>
+
 </main>
 
-<footer class="rodape">
-  <p>Brasa Burger. Peça pelo WhatsApp: (51) 99999-9999</p>
-  <p><a href="sobre.html">Sobre nós</a> | <a href="contato.html">Contato</a> | <a href="#">Instagram</a></p>
+<!-- RODAPÉ -->
+
+<footer id="contato">
+
+  <div class="wrap footer-inner">
+
+    <a class="brand" href="#topo">
+      <img src="./images/logo.svg" alt="">
+      <span>BRASA<span class="brand-sub">BURGUER</span></span>
+    </a>
+
+    <span>Porto Alegre, RS</span>
+
+    <a id="whatsapp-footer"
+       class="footer-whatsapp"
+       href="#contato">
+      WhatsApp
+    </a>
+
+    <small>
+      Imagens ilustrativas • ©
+      <span id="year">2026</span> Brasa Burguer
+    </small>
+
+  </div>
+
+  <p id="contact-status"
+     class="wrap contact-status"
+     role="status"
+     hidden></p>
+
 </footer>
 
-<div class="fundo" id="fundo"></div>
-<aside class="carrinho" id="carrinho" aria-label="Meu pedido">
-  <div class="carrinho-topo">
-    <h2>Meu pedido</h2>
-    <button class="fechar" id="fechar-carrinho" aria-label="Fechar">Fechar</button>
-  </div>
-  <div class="carrinho-itens" id="itens"></div>
-  <div class="carrinho-base">
-    <p class="total">Total: <strong id="total">R$ 0,00</strong></p>
-    <button class="btn" id="enviar">Enviar pedido pelo WhatsApp</button>
-  </div>
-</aside>
+<!-- WHATSAPP FLUTUANTE -->
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<a class="whatsapp-float"
+   href="#contato"
+   id="whatsapp-float"
+   aria-label="Fale com a Brasa Burguer pelo WhatsApp">
 
-<script src="cardapio.js"></script>
-<script src="script.js"></script>
+  <svg viewBox="0 0 32 32"
+       width="27"
+       height="27"
+       fill="none"
+       stroke="currentColor"
+       stroke-width="1.9">
+
+    <path d="M16 3a12.7 12.7 0 0 0-11 19.1L3 29l7-1.9A12.7 12.7 0 1 0 16 3Z"/>
+
+    <path fill="currentColor"
+          stroke="none"
+          d="M11.2 9.1c.4-.6.8-.7 1.3-.6l1.4 3.2c.2.5-.1.9-.8 1.6-.3.3-.2.6 0 1 1.3 2.1 3 3.5 5.1 4.3.4.2.7.1 1-.3l1.3-1.6c.3-.3.6-.3 1-.1l2.8 1.4c.4.2.6.4.5.8-.2 2-1.8 3.2-3.6 3.2-3.5 0-8.4-3.1-10.7-6.7-1.7-2.5-1.3-4.7.7-6.2Z"/>
+
+  </svg>
+
+  <span>WhatsApp</span>
+
+</a>
+
+<!-- PERSONALIZAÇÃO DOS PRODUTOS -->
+
+<dialog id="product-dialog" aria-labelledby="dialog-title">
+
+  <form id="product-form">
+
+    <div class="dialog-top">
+      <h2 id="dialog-title"></h2>
+
+      <button type="button"
+              class="close-dialog"
+              id="close-dialog">×</button>
+    </div>
+
+    <img id="dialog-image" class="dialog-image" alt="">
+
+    <p id="dialog-desc" class="section-description"></p>
+
+    <fieldset id="sizes-section" hidden>
+      <legend>Tamanho</legend>
+      <div id="size-options"></div>
+    </fieldset>
+
+    <fieldset id="remove-section" hidden>
+      <legend>Retirar ingredientes</legend>
+      <small>Marque o que você não quer no pedido.</small>
+      <div id="remove-options"></div>
+    </fieldset>
+
+    <fieldset id="extras-section" hidden>
+      <legend>Adicionar extras</legend>
+      <div id="extra-options"></div>
+    </fieldset>
+
+    <p id="vegan-note" class="note" hidden>
+      Confirme com a unidade a composição dos ingredientes
+      e o preparo separado antes de pedir.
+    </p>
+
+    <label class="field" for="item-note">
+      Observações do item (opcional)
+    </label>
+
+    <textarea id="item-note" rows="2"
+              placeholder="Ex.: pão bem tostado"></textarea>
+
+    <div class="dialog-bottom">
+
+      <label class="quantity-label">
+        Quantidade
+
+        <input type="number"
+               id="item-quantity"
+               min="1"
+               max="99"
+               value="1"
+               required>
+      </label>
+
+      <button class="btn"
+              type="button"
+              id="add-product">
+        Adicionar • R$ 0,00
+      </button>
+
+    </div>
+
+    <button class="btn ghost add-view-cart"
+            type="button"
+            id="add-view-cart">
+      Adicionar e ver no carrinho
+    </button>
+
+  </form>
+
+</dialog>
+
+<!-- CARRINHO -->
+
+<dialog id="cart-dialog"
+        class="cart-dialog"
+        aria-labelledby="cart-title">
+
+  <div class="dialog-top cart-dialog-top">
+
+    <h2 id="cart-title">
+      <span id="cart-title-text">Seu carrinho</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </h2>
+
+    <button class="close-dialog"
+            id="close-cart"
+            type="button">×</button>
+
+  </div>
+
+  <div id="carrinho" class="cart-panel">
+
+    <section id="cart-review">
+
+      <p id="cart-added"
+         class="cart-added"
+         role="status"
+         hidden></p>
+
+      <div id="cart-items"></div>
+
+      <p id="cart-empty" class="cart-empty">
+        Seu carrinho está vazio. Escolha uma delícia no cardápio!
+      </p>
+
+      <div class="totals-box">
+
+        <div>
+          <span>Subtotal</span>
+          <strong id="cart-total">R$ 0,00</strong>
+        </div>
+
+        <div>
+          <span>Taxa de entrega</span>
+          <strong id="cart-fee">—</strong>
+        </div>
+
+        <div class="grand-total">
+          <span>Total</span>
+          <strong id="cart-grand-total">R$ 0,00</strong>
+        </div>
+
+      </div>
+
+      <button class="btn checkout"
+              type="button"
+              id="order"
+              disabled>
+        Continuar para pagamento ↗
+      </button>
+
+      <button class="btn ghost add-view-cart"
+              type="button"
+              id="continue-shopping">
+        Continuar comprando
+      </button>
+
+    </section>
+
+    <!-- PAGAMENTO -->
+
+    <section id="checkout-step" hidden>
+
+      <h3>Finalização do pedido</h3>
+
+      <form id="checkout-form">
+
+        <label class="field" for="customer-name">Nome</label>
+
+        <input type="text"
+               id="customer-name"
+               placeholder="Seu nome"
+               autocomplete="name"
+               required>
+
+        <label class="field" for="unit">Unidade</label>
+
+        <select id="unit" required>
+          <option value="">Selecione a região</option>
+          <option value="sul">Zona Sul</option>
+          <option value="norte">Zona Norte</option>
+        </select>
+
+        <label class="field" for="delivery">Recebimento</label>
+
+        <select id="delivery">
+          <option value="Entrega">Entrega</option>
+          <option value="Retirada">Retirada</option>
+        </select>
+
+        <div id="address-fields">
+
+          <label class="field" for="address">
+            Endereço de entrega
+          </label>
+
+          <input type="text"
+                 id="address"
+                 placeholder="Rua, número e bairro"
+                 required>
+
+          <label class="field" for="complement">
+            Complemento (opcional)
+          </label>
+
+          <input type="text"
+                 id="complement"
+                 placeholder="Apartamento, referência...">
+
+        </div>
+
+        <fieldset class="payment-methods">
+
+          <legend>Forma de pagamento</legend>
+
+          <label class="option-row">
+            <span>
+              <input type="radio"
+                     name="payment"
+                     value="Pix"
+                     checked>
+              Pix
+            </span>
+            <strong>Transferência</strong>
+          </label>
+
+          <label class="option-row">
+            <span>
+              <input type="radio"
+                     name="payment"
+                     value="Cartão de crédito">
+              Cartão de crédito
+            </span>
+            <strong>Na entrega/retirada</strong>
+          </label>
+
+          <label class="option-row">
+            <span>
+              <input type="radio"
+                     name="payment"
+                     value="Cartão de débito">
+              Cartão de débito
+            </span>
+            <strong>Na entrega/retirada</strong>
+          </label>
+
+          <label class="option-row">
+            <span>
+              <input type="radio"
+                     name="payment"
+                     value="Dinheiro">
+              Dinheiro
+            </span>
+            <strong>Na entrega/retirada</strong>
+          </label>
+
+        </fieldset>
+
+        <div id="cash-fields" hidden>
+
+          <label class="field" for="cash-value">
+            Troco para quanto? (opcional)
+          </label>
+
+          <input type="number"
+                 min="0"
+                 step="0.01"
+                 id="cash-value"
+                 placeholder="R$ 0,00">
+
+        </div>
+
+        <p class="note" id="payment-note"></p>
+
+        <label class="field" for="order-note">
+          Observações do pedido
+        </label>
+
+        <textarea id="order-note"
+                  rows="2"
+                  placeholder="Ex.: entregar na portaria"></textarea>
+
+        <div class="totals-box">
+
+          <div>
+            <span>Subtotal</span>
+            <strong id="checkout-subtotal">R$ 0,00</strong>
+          </div>
+
+          <div>
+            <span>Entrega</span>
+            <strong id="checkout-fee">—</strong>
+          </div>
+
+          <div class="grand-total">
+            <span>Total do pedido</span>
+            <strong id="checkout-total">R$ 0,00</strong>
+          </div>
+
+        </div>
+
+        <p class="note" id="fee-note">
+          Taxa estimada de entrega, confirme com a unidade.
+        </p>
+
+        <button class="btn checkout"
+                type="button"
+                id="finish-order">
+          Finalizar pedido
+        </button>
+
+        <button class="btn ghost add-view-cart"
+                type="button"
+                id="back-cart">
+          Voltar ao carrinho
+        </button>
+
+        <p id="config-message"
+           class="note"
+           role="status"
+           hidden></p>
+
+      </form>
+
+    </section>
+
+    <!-- RESUMO FINAL -->
+
+    <section id="checkout-result" hidden>
+
+      <h3>Pedido pronto para enviar</h3>
+
+      <p class="note">
+        Revise o resumo. O pedido ainda não foi enviado nem pago.
+      </p>
+
+      <div class="totals-box">
+        <div class="grand-total">
+          <span>Total</span>
+          <strong id="final-total"></strong>
+        </div>
+      </div>
+
+      <textarea id="order-summary"
+                rows="11"
+                readonly
+                aria-label="Resumo do pedido"></textarea>
+
+      <a class="btn checkout"
+         href="#"
+         id="send-order"
+         target="_blank"
+         rel="noopener noreferrer"
+         hidden>
+        Enviar pedido pelo WhatsApp ↗
+      </a>
+
+      <p id="send-warning" class="note" hidden>
+        WhatsApp comercial não configurado.
+        Copie o pedido ou baixe o resumo.
+      </p>
+
+      <button class="btn checkout"
+              id="copy-order"
+              type="button">
+        Copiar pedido
+      </button>
+
+      <button class="btn ghost add-view-cart"
+              id="download-order"
+              type="button">
+        Baixar resumo do pedido
+      </button>
+
+      <button class="btn ghost add-view-cart"
+              id="edit-checkout"
+              type="button">
+        Editar pedido
+      </button>
+
+      <p id="copy-status" class="note" hidden></p>
+
+    </section>
+
+  </div>
+
+</dialog>
+
 </body>
-</html>
